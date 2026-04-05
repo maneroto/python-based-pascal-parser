@@ -1,0 +1,42 @@
+from enum import StrEnum, unique
+
+# region Acceptant State
+@unique
+class AcceptantState(StrEnum):
+    WHITESPACE = 'ACC_101'
+    INTEGER = 'ACC_102'
+    REAL = 'ACC_103'
+    RANGE = 'ACC_104'
+    IDENTIFIER = 'ACC_105'
+    STRING = 'ACC_106'
+    SINGLE_LINE_COMMENT = 'ACC_107'
+    OPEN_PARENTHESIS = 'ACC_108'
+    MULTIPLE_LINES_COMMENT = 'ACC_109'
+    LESSER_THAN = 'ACC_110'
+    NOT_EQUAL = 'ACC_111'
+    LESSER_EQUAL = 'ACC_112'
+    GREATER_THAN = 'ACC_113'
+    GREATER_EQUAL = 'ACC_114'
+    COLON = 'ACC_115'
+    ASSIGNMENT = 'ACC_116'
+    DOT = 'ACC_117'
+    COMA = 'ACC_118'
+    SEMICOLON = 'ACC_119'
+    PLUS = 'ACC_120'
+    MINUS = 'ACC_121'
+    SLASH = 'ACC_122'
+    ASTERISK = 'ACC_123'
+    OPEN_SQUARE_BRACKET = 'ACC_124'
+    CLOSE_SQUARE_BRACKET = 'ACC_125'
+    EQUAL = 'ACC_126'
+    CLOSE_BRACKET = 'ACC_127'
+    CLOSE_PARENTHESIS = 'ACC_128'
+
+# region Error State
+@unique
+class ErrorState(StrEnum):
+    UNKNOWN_CHARACTER = 'ERR_201'
+    WRONG_REAL_FORMAT = 'ERR_202'
+    WRONG_IDENTIFIER_FORMAT = 'ERR_203'
+    UNCLOSED_STRING = 'ERR_204'
+    UNCLOSED_SINGLE_LINE_COMMENT = 'ERR_205'

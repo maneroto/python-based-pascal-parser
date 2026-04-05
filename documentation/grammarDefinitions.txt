@@ -1,0 +1,196 @@
+1. start → program ID ; declaration_block main_block
+2. declaration_block → vars_block functions_block procedures_block
+3. main_block → compound_stmt •
+4. vars_block → var var_declaration | ε
+5. var_declaration → var_list : type_specifier ; extended_var_declaration
+6. extended_var_declaration → var_list : type_specifier ; extended_var_declaration | ε
+7. var_list → ID extended_var_list
+8. extended_var_list → , ID extended_var_list | ε
+9. type_specifier → integer | real | string | array [ INTEGER • • INTEGER ] of basic_type
+10. basic_type → integer | real | string
+11. functions_block → function_declaration functions_block | ε
+12. function_declaration → function ID ( params ) : type_specifier ; vars_block compound_stmt ;
+13. procedures_block → procedure_declaration procedures_block | ε
+14. procedure_declaration → procedure ID ( params ) ; vars_block compound_stmt ;
+15. params → var_list : type_specifier ; params | ε
+16. compound_stmt → begin statement_list end
+17. statement_list → statement ; extended_statement_list
+18. extended_statement_list → statement ; extended_statement_list | ε
+19. statement → ID extended_statement | begin statement_list end | if ( logic_expression ) then statement extended_selection_stmt | for ID := INTEGER to INTEGER do statement | repeat statement_list until ( logic_expression ) | readln ( var_list ) | writeln ( output_list )
+20. extended_statement → extended_var := extended_assignment_stmt | ( args )
+21. extended_assignment_stmt → basic_expression extended_arithmetic_expression | STRING
+22. extended_selection_stmt → ε | else statement
+23. output_list → output extended_output_list
+24. extended_output_list → , output output_list extended_output_list | ε
+25. output → basic_expression extended_arithmetic_expression | STRING | ε
+26. logic_expression → arithmetic_expression relop arithmetic_expression
+27. relop → <= | < | > | >= | == | !=
+28. arithmetic_expression → basic_expression extended_arithmetic_expression
+29. extended_arithmetic_expression → primary_operator arithmetic_expression extended_arithmetic_expression | ε
+30. basic_expression → factor extended_basic_expression
+31. extended_basic_expression → basic_operator basic_expression extended_basic_expression | ε
+32. primary_operator → + | -
+33. basic_operator → * | /
+34. factor → ( arithmetic_expression ) | ID extended_factor | INTEGER | REAL
+35. extended_factor → ε | [ arithmetic_expression ] | ( args )
+36. extended_var → ε | [ arithmetic_expression ]
+37. args → arithmetic_expression extended_arg_list | ε
+38. extended_arg_list → , arithmetic_expression extended_arg_list | ε
+
+1.  FIRST(start) = { program }
+2.  FIRST(declaration_block) = { var, ε }
+3.  FIRST(main_block) = { begin }
+4.  FIRST(vars_block) = { var, ε }
+5.  FIRST(var_declaration) = { ID }
+6.  FIRST(extended_var_declaration) = { ID, ε }
+7.  FIRST(var_list) = { ID }
+8.  FIRST(extended_var_list) = { ',', ε }
+9.  FIRST(type_specifier) = { integer, real, string, array }
+10. FIRST(basic_type) = { integer, real, string }
+11. FIRST(functions_block) = { function, ε }
+12. FIRST(function_declaration) = { function }
+13. FIRST(procedures_block) = { procedure, ε }
+14. FIRST(procedure_declaration) = { procedure }
+15. FIRST(params) = { ID, ε }
+16. FIRST(compound_stmt) = { begin }
+17. FIRST(statement_list) = { ID, begin, if, for, repeat, readln, writeln }
+18. FIRST(extended_statement_list) = { ID, begin, if, for, repeat, readln, writeln, ε }
+19. FIRST(statement) = { ID, begin, if, for, repeat, readln, writeln }
+20. FIRST(extended_statement) = { '[', '(', ε }
+21. FIRST(extended_assignment_stmt) = { '(', ID, INTEGER, REAL, STRING }
+22. FIRST(extended_selection_stmt) = { else, ε }
+23. FIRST(output_list) = { '(', ID, INTEGER, REAL, STRING, ε }
+24. FIRST(extended_output_list) = { ',', ε }
+25. FIRST(output) = { '(', ID, INTEGER, REAL, STRING, ε }
+26. FIRST(logic_expression) = { '(', ID, INTEGER, REAL }
+27. FIRST(relop) = { '<=', '<', '>', '>=', '==', '!=' }
+28. FIRST(arithmetic_expression) = { '(', ID, INTEGER, REAL }
+29. FIRST(extended_arithmetic_expression) = { '+', '-', ε }
+30. FIRST(basic_expression) = { '(', ID, INTEGER, REAL }
+31. FIRST(extended_basic_expression) = { '*', '/', ε }
+32. FIRST(primary_operator) = { '+', '-' }
+33. FIRST(basic_operator) = { '*', '/' }
+34. FIRST(factor) = { '(', ID, INTEGER, REAL }
+35. FIRST(extended_factor) = { '[', '(', ε }
+36. FIRST(extended_var) = { '[', ε }
+37. FIRST(args) = { '(', ID, INTEGER, REAL, ε }
+38. FIRST(extended_arg_list) = { ',', ε }
+
+1.  FOLLOW(start) = { $ }
+2.  FOLLOW(declaration_block) = { begin }
+3.  FOLLOW(main_block) = { $ }
+4.  FOLLOW(vars_block) = { begin, function, procedure }
+5.  FOLLOW(var_declaration) = { begin, function, procedure }
+6.  FOLLOW(extended_var_declaration) = { begin, function, procedure }
+7.  FOLLOW(var_list) = { ')', ':' }
+8.  FOLLOW(extended_var_list) = { ')', ':' }
+9.  FOLLOW(type_specifier) = { ';' }
+10. FOLLOW(basic_type) = { ';' }
+11. FOLLOW(functions_block) = { procedure, begin }
+12. FOLLOW(function_declaration) = { function, procedure, begin }
+13. FOLLOW(procedures_block) = { begin }
+14. FOLLOW(procedure_declaration) = { procedure, begin }
+15. FOLLOW(params) = { ')' }
+16. FOLLOW(compound_stmt) = { ';', '.' }
+17. FOLLOW(statement_list) = { end, until }
+18. FOLLOW(extended_statement_list) = { end, until }
+19. FOLLOW(statement) = { ';', else }
+20. FOLLOW(extended_statement) = { ';', else }
+21. FOLLOW(extended_assignment_stmt) = { ';', else }
+22. FOLLOW(extended_selection_stmt) = { ';', else }
+23. FOLLOW(output_list) = { ')', ',' }
+24. FOLLOW(extended_output_list) = { ')', ',' }
+25. FOLLOW(output) = { '(', ID, INTEGER, REAL, STRING, ',', ')' }
+26. FOLLOW(logic_expression) = { ')' }
+27. FOLLOW(relop) = { '(', ID, INTEGER, REAL }
+28. FOLLOW(arithmetic_expression) = { ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '+', '-'}
+29. FOLLOW(extended_arithmetic_expression) = { ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '+', '-'}
+30. FOLLOW(basic_expression) = { '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+31. FOLLOW(extended_basic_expression) = { '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+32. FOLLOW(primary_operator) = { '(', ID, INTEGER, REAL }
+33. FOLLOW(basic_operator) = { '(', ID, INTEGER, REAL }
+34. FOLLOW(factor) = { '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+35. FOLLOW(extended_factor) = { '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+36. FOLLOW(extended_var) = { ':=' }
+37. FOLLOW(args) = { ')' }
+38. FOLLOW(extended_arg_list) = { ')' }
+
+1.  FIRST+(start → program ID ; declaration_block main_block) = { program }
+2.  FIRST+(declaration_block → vars_block functions_block procedures_block) = { var, ε, begin }
+3.  FIRST+(main_block → compound_stmt •) = { begin }
+4.  FIRST+(vars_block → var var_declaration ) = { var }
+4.  FIRST+(vars_block → ε) = { ε, begin, function, procedure }
+5.  FIRST+(var_declaration → var_list : type_specifier ; extended_var_declaration) = { ID }
+6.  FIRST+(extended_var_declaration → var_list : type_specifier ; extended_var_declaration ) = { ID }
+6.  FIRST+(extended_var_declaration → ε) = { ε, begin, function, procedure }
+7.  FIRST+(var_list → ID extended_var_list) = { ID }
+8.  FIRST+(extended_var_list → , ID extended_var_list ) = { ',' }
+8.  FIRST+(extended_var_list → ε) = { ε, ')', ':' }
+9.  FIRST+(type_specifier → integer ) = { integer }
+9.  FIRST+(type_specifier → real ) = { real }
+9.  FIRST+(type_specifier → string ) = { string }
+9.  FIRST+(type_specifier → array [ INTEGER • • INTEGER ] of basic_type) = { array }
+10. FIRST+(basic_type → integer ) = { integer }
+10. FIRST+(basic_type → real ) = { real }
+10. FIRST+(basic_type → string) = { string }
+11. FIRST+(functions_block → function_declaration functions_block ) = { function }
+11. FIRST+(functions_block → ε) = { ε, procedure, begin }
+12. FIRST+(function_declaration → function ID ( params ) : type_specifier ; vars_block compound_stmt ;) = { function }
+13. FIRST+(procedures_block → procedure_declaration procedures_block ) = { procedure }
+13. FIRST+(procedures_block → ε) = { ε, begin }
+14. FIRST+(procedure_declaration → procedure ID ( params ) ; vars_block compound_stmt ;) = { procedure }
+15. FIRST+(params → var_list : type_specifier ; params ) = { ID }
+15. FIRST+(params → ε) = { ε, ')' }
+16. FIRST+(compound_stmt → begin statement_list end) = { begin }
+17. FIRST+(statement_list → statement ; extended_statement_list) = { ID, begin, if, for, repeat, readln, writeln }
+18. FIRST+(extended_statement_list → statement ; extended_statement_list ) = { ID, begin, if, for, repeat, readln, writeln }
+18. FIRST+(extended_statement_list → ε) = { ε, end, until }
+19. FIRST+(statement → ID extended_statement ) = { ID }
+19. FIRST+(statement → begin statement_list end ) = { begin }
+19. FIRST+(statement → if ( logic_expression ) then statement extended_selection_stmt ) = { if }
+19. FIRST+(statement → for ID := INTEGER to INTEGER do statement ) = { for }
+19. FIRST+(statement → repeat statement_list until ( logic_expression ) ) = { repeat }
+19. FIRST+(statement → readln ( var_list ) ) = { readln }
+19. FIRST+(statement → writeln ( output_list )) = { writeln }
+20. FIRST+(extended_statement → extended_var := extended_assignment_stmt ) = { '[', ε, ';', else }
+20. FIRST+(extended_statement → ( args )) = { '(' }
+21. FIRST+(extended_assignment_stmt → basic_expression extended_arithmetic_expression ) = { '(', ID, INTEGER, REAL }
+21. FIRST+(extended_assignment_stmt → STRING) = { STRING }
+22. FIRST+(extended_selection_stmt → ε ) = { ε, ';', else }
+22. FIRST+(extended_selection_stmt → else statement) = { else }
+23. FIRST+(output_list → output extended_output_list) = { '(', ID, INTEGER, REAL, STRING, ε, ')', ',' }
+24. FIRST+(extended_output_list → , output output_list extended_output_list ) = { ',' }
+24. FIRST+(extended_output_list →  ε) = { ε, ')', ',' }
+25. FIRST+(output → basic_expression extended_arithmetic_expression ) = { '(', ID, INTEGER, REAL }
+25. FIRST+(output → STRING ) = { STRING }
+25. FIRST+(output → ε) = { ε, '(', ID, INTEGER, REAL, STRING, ',', ')' }
+26. FIRST+(logic_expression → arithmetic_expression relop arithmetic_expression) = { '(', ID, INTEGER, REAL }
+27. FIRST+(relop → <= ) = { '<=' }
+27. FIRST+(relop → < ) = { '<' }
+27. FIRST+(relop → > ) = { '>' }
+27. FIRST+(relop → >= ) = { '>=' }
+27. FIRST+(relop → == ) = { '==' }
+27. FIRST+(relop → !=) = { '!=' }
+28. FIRST+(arithmetic_expression → basic_expression extended_arithmetic_expression) = { '(', ID, INTEGER, REAL }
+29. FIRST+(extended_arithmetic_expression → primary_operator arithmetic_expression extended_arithmetic_expression ) = { '+', '-' }
+29. FIRST+(extended_arithmetic_expression → ε) = { ε, ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '+', '-'}
+30. FIRST+(basic_expression → factor extended_basic_expression) = { '(', ID, INTEGER, REAL }
+31. FIRST+(extended_basic_expression → basic_operator basic_expression extended_basic_expression ) = { '*', '/' }
+31. FIRST+(extended_basic_expression → ε) = { ε, '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+32. FIRST+(primary_operator → + ) = { '+' }
+32. FIRST+(primary_operator → -) = { '-' }
+33. FIRST+(basic_operator → * ) = { '*' }
+33. FIRST+(basic_operator → /) = { '/' }
+34. FIRST+(factor → ( arithmetic_expression )) = { '(' }
+34. FIRST+(factor → ID extended_factor ) = { ID }
+34. FIRST+(factor → INTEGER ) = { INTEGER }
+34. FIRST+(factor → REAL) = { REAL }
+35. FIRST+(extended_factor → ε ) = { ε, '+', '-', ';', else, '(', ID, INTEGER, REAL, STRING, ',', ')', ']', '<=', '<', '>', '>=', '==', '!=', '*', '/'}
+35. FIRST+(extended_factor → [ arithmetic_expression ] ) = { '[' }
+35. FIRST+(extended_factor → ( args )) = { '(' }
+36. FIRST+(extended_var → ε ) = { ε, ':=' }
+36. FIRST+(extended_var → [ arithmetic_expression ]) = { '[' }
+37. FIRST+(args → arithmetic_expression extended_arg_list ) = { '(', ID, INTEGER, REAL }
+37. FIRST+(args → ε) = { ε, ')' }
+38. FIRST+(extended_arg_list → , arithmetic_expression extended_arg_list ) = { ',' }
+38. FIRST+(extended_arg_list → ε) = { ε, ')' }

@@ -1,0 +1,18 @@
+{ Test case template }
+{ A comment recognizes unknown like ▄ }
+program anIdentifier;
+var
+a: integer;
+b: real;
+(* With a multiple
+lines
+comment *)
+procedure assign (x: integer; y: real;);
+begin
+a := x;
+b := y;
+end;
+begin
+if ( 5 >= 3.1) then
+writeLn( 'some string' );
+end.

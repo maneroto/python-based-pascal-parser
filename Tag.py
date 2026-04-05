@@ -1,0 +1,64 @@
+from enum import IntEnum
+
+class Tag(IntEnum):
+    EOF = 0
+    # Keywords
+    KEYWORD_PROGRAM = 1
+    KEYWORD_PROCEDURE = 2
+    KEYWORD_FUNCTION = 3
+    KEYWORD_BEGIN = 4
+    KEYWORD_END = 5
+    KEYWORD_VAR = 6
+    KEYWORD_INTEGER = 7
+    KEYWORD_REAL = 8
+    KEYWORD_STRING = 9
+    KEYWORD_ARRAY = 10
+    KEYWORD_OF = 11
+    KEYWORD_IF = 12
+    KEYWORD_THEN = 13
+    KEYWORD_ELSE = 14
+    KEYWORD_REPEAT = 15
+    KEYWORD_UNTIL = 16
+    KEYWORD_FOR = 17
+    KEYWORD_TO = 18
+    KEYWORD_DO = 19
+    KEYWORD_READLN = 20
+    KEYWORD_WRITELN = 21
+
+    # Operators
+    OPERATOR_PLUS = 101 # +
+    OPERATOR_MINUS = 102 # -
+    OPERATOR_MULTIPLY = 103 # *
+    OPERATOR_DIVIDE = 104 # /
+    OPERATOR_LT = 105 # <
+    OPERATOR_LE = 106 # <=
+    OPERATOR_GT = 107 # >
+    OPERATOR_GE = 108 # >=
+    OPERATOR_EQ = 109 # =
+    OPERATOR_NE = 110 # <>
+    OPERATOR_ASSIGN = 111 # :=
+
+    # Symbols
+    SYMBOL_COLON = 201 # :
+    SYMBOL_SEMICOLON = 202 # ;
+    SYMBOL_COMMA = 203 # ,
+    SYMBOL_SINGLE_QUOTE = 204 # '
+    SYMBOL_DOT = 205 # .
+    SYMBOL_OPEN_PARENTHESIS = 206 # (
+    SYMBOL_CLOSE_PARENTHESIS = 207 # )
+    SYMBOL_OPEN_SQUARE_BRACKET = 208 # [
+    SYMBOL_CLOSE_SQUARE_BRACKET = 209 # ]
+    SYMBOL_CLOSE_BRACKET = 210 # }
+
+    # Types
+    TYPE_IDENTIFIER = 301
+    TYPE_INTEGER = 302
+    TYPE_REAL = 303
+    TYPE_STRING = 304
+    TYPE_RANGE = 305
+
+   # Comments and others
+    COMMENT_SINGLE_LINE = 401 # { ... }
+    COMMENT_MULTIPLE_LINES = 402 # (* ... *)
+    WHITESPACE = 403 # blank_space, new_line, tab
+    UNDEFINED = 404

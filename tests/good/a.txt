@@ -1,0 +1,13 @@
+program example;
+var
+a: array [1..5] of integer ;
+b: real ;
+c: string ;
+(* main program body *)
+begin
+writeln('provide an integer, a real and a string:');
+readln(a[1], b, c);
+writeln('a[1] = ', a[1]);
+writeln('b= ', b);
+writeln('c= ', c);
+end .
